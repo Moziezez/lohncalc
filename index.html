@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lohnrechner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/variables.css" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+</head>
+
+<body>
+  <main class="app">
+    <header class="app__header">
+      <div class="logo" aria-hidden="true">€</div>
+      <div>
+        <h1>Lohnrechner</h1>
+        <p class="subtitle">Zwei Werte eingeben – der dritte wird automatisch berechnet.</p>
+      </div>
+    </header>
+
+    <!-- Grundwerte -->
+    <section class="card">
+      <h2 class="card__title">Arbeitszeit &amp; Gehalt</h2>
+
+      <div class="field-grid">
+        <label class="field" data-field="weekly">
+          <span class="field__label">Wochenstunden <span class="badge">berechnet</span></span>
+          <span class="field__control">
+            <input id="weekly" type="text" inputmode="decimal" autocomplete="off" placeholder="z. B. 40" />
+            <span class="field__unit">h / Woche</span>
+          </span>
+        </label>
+
+        <label class="field" data-field="hourly">
+          <span class="field__label">Stundenlohn <span class="badge">berechnet</span></span>
+          <span class="field__control">
+            <input id="hourly" type="text" inputmode="decimal" autocomplete="off" placeholder="z. B. 18,50" />
+            <span class="field__unit">€ / h</span>
+          </span>
+        </label>
+
+        <label class="field" data-field="monthly">
+          <span class="field__label">Monatsgehalt<span class="badge">berechnet</span></span>
+          <span class="field__control">
+            <input id="monthly" type="text" inputmode="decimal" autocomplete="off" placeholder="z. B. 3200" />
+            <span class="field__unit">€ / Monat</span>
+          </span>
+        </label>
+      </div>
+
+      <div class="row">
+        <p class="hint">Grundlage: 1 Monat ≈ 21,67 Arbeitstage (bei 5-Tage-Woche).</p>
+        <button id="reset" class="btn btn--ghost" type="button">Zurücksetzen</button>
+      </div>
+    </section>
+
+    <!-- Anfahrt -->
+    <section class="card">
+      <div class="card__head">
+        <h2 class="card__title">Anfahrtszeit</h2>
+        <label class="switch">
+          <input id="commuteEnabled" type="checkbox" />
+          <span class="switch__track"><span class="switch__thumb"></span></span>
+          <span class="switch__label">In Arbeitszeit einrechnen</span>
+        </label>
+      </div>
+
+      <div class="commute" id="commuteBox">
+        <label class="field" for="commuteMinutes">
+          <span class="field__label">Fahrtweg (einfache Strecke)</span>
+          <span class="field__control">
+            <input id="commuteMinutes" type="text" inputmode="numeric" autocomplete="off" placeholder="z. B. 30" />
+            <span class="field__unit">Min.</span>
+          </span>
+        </label>
+
+        <label class="field" for="days">
+          <span class="field__label">Arbeitstage pro Woche</span>
+          <span class="field__control">
+            <select id="days">
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5" selected>5</option>
+              <option value="6">6</option>
+              <option value="7">7</option>
+            </select>
+            <span class="field__unit">Tage</span>
+          </span>
+        </label>
+
+        <label class="checkbox">
+          <input id="roundTrip" type="checkbox" checked />
+          <span>Hin- und Rückweg zählen (×2)</span>
+        </label>
+      </div>
+    </section>
+
+    <!-- Ergebnis -->
+    <section class="card card--result">
+      <div class="result-hero">
+        <span class="result-hero__label" id="heroLabel">Stundenlohn</span>
+        <span class="result-hero__value" id="heroValue">–</span>
+        <span class="result-hero__delta" id="heroDelta"></span>
+      </div>
+
+      <dl class="stats">
+        <div class="stat">
+          <dt>Arbeitszeit / Tag</dt>
+          <dd id="statDaily">–</dd>
+        </div>
+        <div class="stat">
+          <dt>Inkl. Fahrt / Tag</dt>
+          <dd id="statDailyCommute">–</dd>
+        </div>
+        <div class="stat">
+          <dt>Arbeitsstunden / Monat</dt>
+          <dd id="statMonthlyHours">–</dd>
+        </div>
+        <div class="stat">
+          <dt>Fahrtzeit / Monat</dt>
+          <dd id="statCommuteMonth">–</dd>
+        </div>
+        <div class="stat">
+          <dt>Jahresgehalt (×12)</dt>
+          <dd id="statYearly">–</dd>
+        </div>
+        <div class="stat">
+          <dt>Stundenlohn ohne Fahrt</dt>
+          <dd id="statBaseHourly">–</dd>
+        </div>
+      </dl>
+    </section>
+
+    <footer class="app__footer">Alle Angaben brutto · Eingaben werden lokal im Browser gespeichert.</footer>
+  </main>
+
+  <script src="assets/js/format.js"></script>
+  <script src="assets/js/calculator.js"></script>
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+
+</html>

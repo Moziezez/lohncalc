@@ -1,0 +1,148 @@
+/* =========================================================
+   Responsive Layout – alle Media-Queries an einem Ort
+   ========================================================= */
+
+/* ---------- Tablet / kleine Laptops ---------- */
+@media (max-width: 760px) {
+  .field-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- Smartphone ---------- */
+@media (max-width: 600px) {
+  .app {
+    padding: 24px 12px 20px;
+    gap: 14px;
+  }
+
+  .app__header {
+    gap: 12px;
+    margin-bottom: 4px;
+  }
+
+  .app__header h1 {
+    font-size: 1.5rem;
+  }
+
+  .subtitle {
+    font-size: 0.85rem;
+  }
+
+  .logo {
+    width: 42px;
+    height: 42px;
+    font-size: 1.3rem;
+    border-radius: 12px;
+  }
+
+  /* Karten */
+  .card {
+    padding: 16px 14px;
+    border-radius: var(--radius-md);
+  }
+
+  .card__title {
+    font-size: 1rem;
+    margin-bottom: 12px;
+  }
+
+  .card__head {
+    margin-bottom: 14px;
+  }
+  .btn {
+    padding: 5px 14px 5px 14px;
+  }
+  /* Felder */
+  .field-grid {
+    gap: 10px;
+  }
+
+  .field {
+    gap: 6px;
+  }
+
+  .field__label {
+    font-size: 0.8rem;
+  }
+
+  .field__control {
+    border-radius: var(--radius-sm);
+  }
+
+  .field__control input {
+    padding: 5px 4px 5px 14px;
+    font-size: 1.05rem; /* ≥ 16px verhindert Auto-Zoom auf iOS */
+  }
+
+  .field__control select {
+    padding: 5px 5px 5px 14px;
+    font-size: 1.05rem;
+    background-position: right 10px center;
+  }
+
+  .field__unit {
+    padding-right: 10px;
+    font-size: 0.75rem;
+  }
+
+  .row {
+    margin-top: 14px;
+  }
+
+  /* Anfahrt */
+  .commute {
+    gap: 10px 12px;
+  }
+
+  .switch__label {
+    font-size: 0.85rem;
+  }
+
+  .checkbox {
+    font-size: 0.85rem;
+  }
+
+  /* Ergebnis */
+  .result-hero {
+    padding: 4px 0 16px;
+  }
+
+  .result-hero__label {
+    font-size: 0.75rem;
+  }
+
+  .result-hero__delta {
+    font-size: 0.82rem;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .stat {
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+  }
+
+  .stat dt {
+    font-size: 0.7rem;
+  }
+
+  .stat dd {
+    font-size: 0.95rem;
+  }
+}
+
+/* ---------- Sehr schmale Geräte ---------- */
+@media (max-width: 360px) {
+  .commute {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .card {
+    padding: 14px 12px;
+  }
+}
